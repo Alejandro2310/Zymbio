@@ -1,0 +1,3 @@
+[submodule "shopify/zymbio-shopify"]
+	path = shopify/zymbio-shopify
+	url = https://github.com/Alejandro2310/zymbio-supabase.git
