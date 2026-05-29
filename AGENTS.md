@@ -38,21 +38,59 @@ git add shopify/zymbio-shopify
 git commit -m "Update zymbio-shopify submodule"
 ```
 
-## shopify/zymbio-shopify (Supabase Edge Functions)
+## shopify/zymbio-shopify
 
-Stack: **Deno + Supabase Edge Functions + Supabase DB**
+**Stack:** Remix (React Router v7) + Shopify App + Supabase
 
 ### Commands (run from `shopify/zymbio-shopify/`)
 
 ```bash
-supabase start          # Start local dev (API :54321, DB :54322, Studio :54323)
-supabase stop           # Stop local dev
-supabase db reset       # Reset local DB (runs migrations + seed)
-supabase functions serve  # Serve edge functions locally
+npm run dev              # Start Shopify app dev server
+npm run build            # Build for production
+npm run deploy           # Deploy to Shopify
+npm run typecheck        # Run TypeScript checks
+
+# Supabase (for Edge Functions)
+supabase start           # Start local dev (API :54321, DB :54322, Studio :54323)
+supabase stop            # Stop local dev
+supabase db reset        # Reset local DB (runs migrations + seed)
+supabase functions serve # Serve edge functions locally
 supabase functions deploy <function-name>  # Deploy single function
 ```
 
-### Edge Functions
+### Project Structure
+
+```
+shopify/zymbio-shopify/
+├── app/                          # Remix app (React Router v7)
+│   ├── routes/                   # File-based routing
+│   │   ├── app.dashboard.tsx     # Main dashboard
+│   │   ├── app.deactivate.tsx    # Deactivate flow
+│   │   ├── auth.$.tsx            # Auth callback
+│   │   ├── webhooks.*            # Shopify webhooks handlers
+│   │   └── api.proxy.$.tsx       # Proxy to Supabase
+│   ├── services/
+│   │   └── supabase.server.ts    # Supabase client (server-side)
+│   ├── models.shpfShop.server.ts # Shop data model
+│   └── shopify.server.ts         # Shopify auth/config
+├── extensions/
+│   └── storefront-tracking/      # Shopify theme extension
+│       ├── assets/               # Tracking scripts
+│       └── blocks/               # Theme blocks
+├── supabase/                     # Supabase Edge Functions
+│   └── functions/                # Deno edge functions
+├── shopify.app.toml              # Shopify app config
+└── package.json
+```
+
+### Shopify App Config
+
+- **Client ID:** `96a25acbb0152f18f062b1388934bd56`
+- **API Version:** `2026-04`
+- **Scopes:** `read_orders,read_products,read_themes`
+- **Webhooks:** `app/scopes_update`, `app/uninstalled`, `orders/create`
+
+### Supabase Edge Functions
 
 Located in `supabase/functions/`. Each function has its own `deno.json` and `.npmrc`.
 
