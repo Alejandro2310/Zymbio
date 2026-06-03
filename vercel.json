@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd shopify/zymbio-shopify && npm run build",
+  "outputDirectory": "shopify/zymbio-shopify/build",
+  "installCommand": "cd shopify/zymbio-shopify && npm install",
+  "framework": null
+}
